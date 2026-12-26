@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>copete · hasta el copete</title>
+  <meta name="description" content="Copete, heladería ficticia. Tú escoges cada piso. Sitio de demostración.">
+  <meta name="theme-color" content="#42102F">
+  <link rel="icon" type="image/png" href="/Program Files/Git/copete/marca/carita.png">
+  <script type="module" crossorigin src="/Program Files/Git/copete/assets/index-CV18sgu1.js"></script>
+  <link rel="stylesheet" crossorigin href="/Program Files/Git/copete/assets/index-BbVo3pXD.css">
+</head>
+<body data-fondo="zarzamora" data-barra="portada">
+  <a class="salto" href="#arma">ir a arma el tuyo</a>
+  <header class="barra">
+    <a class="logo" href="#inicio" aria-label="copete, ir al inicio">
+      <img class="l-zarzamora" src="/Program Files/Git/copete/marca/logo-zarzamora.png" alt="">
+      <img class="l-mamey" src="/Program Files/Git/copete/marca/logo-mamey.png" alt="">
+      <img class="l-chicle" src="/Program Files/Git/copete/marca/logo-chicle.png" alt="">
+      <img class="l-leche" src="/Program Files/Git/copete/marca/logo-leche.png" alt="">
+    </a>
+    <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">menú</button>
+    <nav id="menu" aria-label="principal">
+      <a href="#sabores">sabores</a>
+      <a href="#arma">arma el tuyo</a>
+      <a href="#sucursales">sucursales</a>
+      <button class="sonido" type="button" aria-pressed="false">sonido: no</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="portada" data-barra="portada" tabindex="-1">
+      <svg class="gota-capa" aria-hidden="true">
+        <circle class="mancha" cx="0" cy="0" r="0" fill="#F7A8CC"/>
+        <g class="gota">
+          <path d="M0-260V-84" stroke="#F7A8CC" stroke-width="3" opacity=".5"/>
+          <path d="M0-62C16-34 34-14 34 8a34 34 0 1 1-68 0C-34-14-16-34 0-62z" fill="#F7A8CC"/>
+          <path d="M-20 10q1 14 14 19" fill="none" stroke="#FBCFE2" stroke-width="6" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <div class="hueco-pete"></div>
+      <div class="portada-texto">
+        <h1 class="entra">hasta el copete</h1>
+        <p class="entra bajada">tú escoges cada piso</p>
+        <a class="pildora" href="#arma">arma el tuyo</a>
+      </div>
+    </section>
+
+    <section id="sabores" class="vitrina" data-barra="clara" tabindex="-1" aria-label="la vitrina">
+      <p class="titulo-gigante" aria-live="polite">mamey</p>
+      <div class="ingredientes" aria-hidden="true"></div>
+      <div class="escenario"><div class="helado" role="img" aria-label="cono con una bola que cambia de sabor"></div></div>
+      <div class="controles">
+        <div class="puntos" role="group" aria-label="cambiar de sabor">
+          <button type="button" aria-label="mamey" style="--c:#F07048"></button>
+          <button type="button" aria-label="mango con chile" style="--c:#FFB81C"></button>
+          <button type="button" aria-label="zarzamora" style="--c:#8A2F68"></button>
+          <button type="button" aria-label="pistache" style="--c:#A9C65A"></button>
+          <button type="button" aria-label="chicle" style="--c:#F7A8CC"></button>
+        </div>
+        <button type="button" class="pildora oscura ver-sabores">ver los 24 sabores</button>
+      </div>
+    </section>
+
+    <section id="bano" class="bano" data-barra="clara" tabindex="-1" aria-label="el baño: chocolate cubre la bola de chicle">
+      <canvas aria-hidden="true"></canvas>
+      <h2>el baño</h2>
+    </section>
+
+    <section id="lluvia" class="lluvia" data-barra="clara" tabindex="-1" aria-label="la lluvia de toppings">
+      <div class="escenario"><div class="helado" role="img" aria-label="helado de chicle bañado en chocolate con toppings"></div></div>
+      <canvas aria-hidden="true"></canvas>
+      <div class="telon" aria-hidden="true"></div>
+      <div class="remate"><h2>hasta el copete</h2><a class="pildora oscura" href="#arma">arma el tuyo</a></div>
+    </section>
+
+    <section id="arma" class="arma" data-barra="clara" tabindex="-1">
+      <h2>arma tu copete</h2>
+      <div class="taller">
+        <div class="mostrador">
+          <div class="helado" role="img" aria-label="tu helado"></div>
+          <p class="falta">escoge tu sabor</p>
+        </div>
+        <div class="pisos">
+          <div class="atajos"><button type="button" class="pildora oscura sorpresa">sorpréndeme</button></div>
+          <fieldset><legend>los de la casa</legend><div class="fichas" data-piso="casa"></div></fieldset>
+          <fieldset><legend>piso 1: base</legend><div class="fichas" data-piso="base"></div></fieldset>
+          <fieldset><legend>piso 2: sabor</legend>
+            <p class="precio-bolas">una bola $<span data-precio="1"></span>, dos $<span data-precio="2"></span></p>
+            <div class="mis-bolas" aria-live="polite"></div>
+            <div class="fichas sabores" data-piso="bolas"></div>
+          </fieldset>
+          <fieldset><legend>piso 3: baño</legend><div class="fichas" data-piso="bano"></div></fieldset>
+          <fieldset><legend>piso 4: toppings, hasta dos</legend><div class="fichas" data-piso="toppings"></div></fieldset>
+          <div class="cuenta">
+            <ul class="lineas"></ul>
+            <p class="aviso-precio" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+      <div class="caja">
+        <p class="total" aria-live="polite">total <b>$0</b></p>
+        <button type="button" class="pildora oscura pedir-ticket" disabled>hacer mi ticket</button>
+      </div>
+    </section>
+
+    <section id="cierre" class="cierre" data-barra="clara" data-goteo="#F7A8CC" tabindex="-1">
+      <p class="lema">se derrite, apúrate</p>
+      <button type="button" class="derretible" aria-label="helado que se derrite; tócalo para recomponerlo"><canvas class="derretido" aria-hidden="true"></canvas></button>
+      <p class="pista">tócalo y se recompone</p>
+      <h2>sírvelo hasta el copete</h2>
+      <button type="button" class="pildora oscura pedir-final">pedir</button>
+    </section>
+  </main>
+
+  <footer id="sucursales" class="pie" data-barra="oscura" tabindex="-1">
+    <h2>sucursales en san luis</h2>
+    <ul class="lista-sucursales"></ul>
+    <p class="legal">Marca ficticia. Sitio de demostración por Brilla Studio</p>
+  </footer>
+  <dialog id="ticket" aria-label="tu ticket" data-lenis-prevent>
+    <button type="button" class="cerrar" aria-label="cerrar">✕</button>
+    <form class="elegir" hidden>
+      <img alt="" width="560" height="697">
+      <h2></h2>
+      <fieldset><legend>¿cuántas bolas?</legend><div class="opciones" data-de="bolas"></div></fieldset>
+      <fieldset><legend>¿en qué lo quieres?</legend><div class="opciones" data-de="base"></div></fieldset>
+      <p class="suma">total <b></b></p>
+      <button type="submit" class="pildora oscura">seguir</button>
+    </form>
+    <form class="nombre">
+      <h2>¿cómo te llamas?</h2>
+      <label for="nombre">tu nombre para el ticket</label>
+      <input id="nombre" name="nombre" maxlength="24" autocomplete="off" required>
+      <button type="submit" class="pildora oscura">ver mi ticket</button>
+    </form>
+    <div class="hoja" hidden>
+      <div class="pete-caja"></div>
+      <p class="pete-frase"></p>
+      <h2 class="para"></h2>
+      <ul class="receta"></ul>
+      <p class="suma">total <b></b></p>
+      <p class="contiene"></p>
+      <p class="preguntar"></p>
+      <p class="general"></p>
+      <div class="acciones">
+        <button type="button" class="pildora clara guardar">guardar mi ticket</button>
+        <button type="button" class="pildora oscura enviar">pedir</button>
+      </div>
+      <p class="simulacion">el pedido es una simulación</p>
+      <p class="confirmacion" role="status"></p>
+    </div>
+  </dialog>
+
+  <dialog id="sabores-todos" aria-label="los 24 sabores" data-lenis-prevent>
+    <button type="button" class="cerrar" aria-label="cerrar">✕</button>
+    <h2>veinticuatro antojos</h2>
+    <div class="filtros" role="group" aria-label="filtrar sabores"></div>
+    <ul class="rejilla"></ul>
+    <p class="general"></p>
+  </dialog>
+
+</body>
+</html>
