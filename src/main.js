@@ -65,5 +65,6 @@ addEventListener('click', (e) => {
   montar().then(() => el.click());
 }, true);
 
-// si se llega a media página (enlace con # o recarga), se montan de una vez
-if (location.hash || scrollY > 0) montar();
+// con enlace directo a una sección, se montan de una vez (al recargar a media página avisa el scroll).
+// No leer scrollY aquí: obliga a maquetar dentro del script y sube el bloqueo en celular.
+if (location.hash) montar();

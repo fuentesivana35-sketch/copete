@@ -2,8 +2,8 @@
   --mamey: #F2542D; --chicle: #F7A8CC; --zarza: #42102F; --leche: #FFFAF5;
   --mango: #FFB81C; --algodon: #9AD7E8;
   --curva: cubic-bezier(.34, 1.56, .64, 1);
-  --titulo: 'Bagel Fat One', system-ui, sans-serif;
-  --texto: 'Bricolage Grotesque', system-ui, sans-serif;
+  --titulo: 'Bagel Fat One', Arial, sans-serif;
+  --texto: 'Bricolage Grotesque', Arial, sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font: 400 18px/1.5 var(--texto); color: var(--zarza); background: var(--zarza); overflow-x: clip; }
