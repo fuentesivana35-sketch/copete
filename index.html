@@ -8,14 +8,14 @@
   <meta name="theme-color" content="#42102F">
   <link rel="icon" type="image/png" href="/marca/carita.png">
 </head>
-<body data-fondo="zarzamora" data-barra="portada">
+<body class="dormido" data-fondo="mamey" data-barra="portada">
   <a class="salto" href="#arma">ir a arma el tuyo</a>
   <header class="barra">
     <a class="logo" href="#inicio" aria-label="copete, ir al inicio">
-      <img class="l-zarzamora" src="/marca/logo-zarzamora.png" alt="">
-      <img class="l-mamey" src="/marca/logo-mamey.png" alt="">
-      <img class="l-chicle" src="/marca/logo-chicle.png" alt="">
-      <img class="l-leche" src="/marca/logo-leche.png" alt="">
+      <img class="l-zarzamora" src="/marca/logo-zarzamora.webp" width="264" height="96" alt="">
+      <img class="l-mamey" src="/marca/logo-mamey.webp" width="264" height="96" alt="">
+      <img class="l-chicle" src="/marca/logo-chicle.webp" width="264" height="96" alt="">
+      <img class="l-leche" src="/marca/logo-leche.webp" width="264" height="96" alt="">
     </a>
     <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">menú</button>
     <nav id="menu" aria-label="principal">
@@ -28,15 +28,12 @@
 
   <main>
     <section id="inicio" class="portada" data-barra="portada" tabindex="-1">
-      <svg class="gota-capa" aria-hidden="true">
-        <circle class="mancha" cx="0" cy="0" r="0" fill="#F7A8CC"/>
-        <g class="gota">
-          <path d="M0-260V-84" stroke="#F7A8CC" stroke-width="3" opacity=".5"/>
-          <path d="M0-62C16-34 34-14 34 8a34 34 0 1 1-68 0C-34-14-16-34 0-62z" fill="#F7A8CC"/>
-          <path d="M-20 10q1 14 14 19" fill="none" stroke="#FBCFE2" stroke-width="6" stroke-linecap="round"/>
-        </g>
+      <div class="salpica" aria-hidden="true"><i></i><i></i></div>
+      <svg class="gota" viewBox="-34 -62 68 104" aria-hidden="true">
+        <path d="M0-62C16-34 34-14 34 8a34 34 0 1 1-68 0C-34-14-16-34 0-62z" fill="#F7A8CC"/>
+        <path d="M-20 10q1 14 14 19" fill="none" stroke="#FBCFE2" stroke-width="6" stroke-linecap="round"/>
       </svg>
-      <div class="hueco-pete"></div>
+      <div class="hueco-pete"><!--PETE--></div>
       <div class="portada-texto">
         <h1 class="entra">hasta el copete</h1>
         <p class="entra bajada">tú escoges cada piso</p>

@@ -7,10 +7,8 @@ gsap.registerPlugin(ScrollTrigger, CustomEase);
 // la curva del libro (p. 33)
 CustomEase.create('copete', '.34,1.56,.64,1');
 
-const red = navigator.connection;
-export const calmado =
-  matchMedia('(prefers-reduced-motion: reduce)').matches ||
-  Boolean(red && (red.saveData || /(^|-)(2g|3g)$/.test(red.effectiveType)));
+import { calmado } from './calmado.js';
+export { calmado };
 
 export let lenis = null;
 export function iniciarScroll() {

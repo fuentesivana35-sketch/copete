@@ -1,24 +1,15 @@
-import '@fontsource/bagel-fat-one';
-import '@fontsource/bricolage-grotesque/400.css';
-import '@fontsource/bricolage-grotesque/500.css';
-import '@fontsource/bricolage-grotesque/700.css';
-import '@fontsource/caveat-brush';
+// Carga inicial mínima: la portada ya viene dibujada en el HTML y se anima con CSS.
+// Las demás escenas (GSAP, Lenis, imágenes) se montan con la primera interacción.
+import '@fontsource/bagel-fat-one/latin-400.css';
+import '@fontsource/bricolage-grotesque/latin-400.css';
+import '@fontsource/bricolage-grotesque/latin-500.css';
+import '@fontsource/bricolage-grotesque/latin-700.css';
+import '@fontsource/caveat-brush/latin-400.css';
 import 'lenis/dist/lenis.css';
 import './styles.css';
-import { iniciarScroll, ScrollTrigger } from './lib/movimiento.js';
-import { alternarSonido } from './lib/sonido.js';
-import { goteos } from './lib/goteo.js';
-import { escenaVitrina } from './escenas/vitrina.js';
-import { escenaBano } from './escenas/bano.js';
-import { escenaLluvia } from './escenas/lluvia.js';
-import { escenaArma } from './escenas/arma.js';
-import { escenaCierre } from './escenas/cierre.js';
-import { cuadricula } from './escenas/cuadricula.js';
-import { precios } from './data/precios.js';
-import { escenaGota } from './escenas/gota.js';
+import { alternarSonido, plop } from './lib/sonido.js';
+import { calmado } from './lib/calmado.js';
 import { sucursales } from './data/sucursales.js';
-
-iniciarScroll();
 
 document.querySelector('.lista-sucursales').innerHTML = sucursales
   .map((s) => `<li><h3>${s}</h3><p>sucursal ficticia</p></li>`)
@@ -42,31 +33,37 @@ sonido.addEventListener('click', () => {
   sonido.textContent = si ? 'sonido: sí' : 'sonido: no';
 });
 
-goteos();
-let armador;
-cuadricula((id) => armador?.pedirSabor(id));
-document.querySelectorAll('[data-precio]').forEach((n) => { n.textContent = precios.bolas[n.dataset.precio]; });
-
-document.fonts.ready.then(() => {
-  escenaGota();
-  // en orden de aparición: las secciones fijas deben medirse de arriba hacia abajo
-  escenaVitrina(document.querySelector('#sabores'));
-  escenaBano(document.querySelector('#bano'));
-  escenaLluvia(document.querySelector('#lluvia'));
-  armador = escenaArma(document.querySelector('#arma'));
-  escenaCierre(document.querySelector('#cierre'), armador);
-  barraPorSeccion();
-  ScrollTrigger.refresh();
-  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+// tocar a Pete lo hace rebotar y saludar una vez
+const hueco = document.querySelector('.hueco-pete');
+hueco.addEventListener('click', () => {
+  if (calmado) return;
+  plop();
+  hueco.classList.remove('saluda');
+  void hueco.offsetWidth;
+  hueco.classList.add('saluda');
 });
 
-// la barra toma el color de la sección que tiene debajo
-function barraPorSeccion() {
-  document.querySelectorAll('section[data-barra], footer[data-barra]').forEach((s) => {
-  ScrollTrigger.create({
-    trigger: s, start: 'top 40px', end: 'bottom 40px',
-    onToggle: (t) => { if (t.isActive) document.body.dataset.barra = s.dataset.barra; },
-    refreshPriority: -1,
-  });
-  });
+// ---------- resto de las escenas ----------
+let montaje, listas = false;
+const avisos = ['pointerdown', 'pointermove', 'touchstart', 'keydown', 'wheel', 'scroll'];
+function montar() {
+  avisos.forEach((a) => removeEventListener(a, montar));
+  return (montaje ??= import('./escenas.js')
+    .then((m) => m.montar())
+    .then(() => { listas = true; })
+    .catch((e) => { montaje = null; throw e; }));
 }
+avisos.forEach((a) => addEventListener(a, montar, { passive: true }));
+
+// un clic que llega antes de que estén listas se repite cuando ya lo están
+addEventListener('click', (e) => {
+  if (listas) return;
+  const el = e.target.closest('a[href^="#"], main button');
+  if (!el || el.closest('.hueco-pete')) return;
+  e.preventDefault();
+  e.stopPropagation();
+  montar().then(() => el.click());
+}, true);
+
+// si se llega a media página (enlace con # o recarga), se montan de una vez
+if (location.hash || scrollY > 0) montar();
